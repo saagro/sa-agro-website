@@ -1,107 +1,84 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Leaf, ShoppingCart, Facebook, Instagram, Twitter, Linkedin, Send, Music, MessageCircle } from 'lucide-react';
+import { useEffect, useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
+
+const navLinks = [
+  { name: 'Home', path: '/' },
+  { name: 'Products', path: '/products' },
+  { name: 'Sourcing & Quality', path: '/sourcing-quality' },
+  { name: 'Supply & Logistics', path: '/supply-logistics' },
+  { name: 'About Us', path: '/about' },
+]
 
 const Header = () => {
-    const [isOpen, setIsOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
-    const location = useLocation();
+  const [openPath, setOpenPath] = useState(null)
+  const location = useLocation()
+  const isOpen = openPath === location.pathname
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setScrolled(window.scrollY > 20);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
+  useEffect(() => {
+    if (!isOpen) return undefined
 
-    const navLinks = [
-        { name: 'Home', path: '/' },
-        { name: 'Products', path: '/catalog' },
-        { name: 'Consulting', path: '/consulting' },
-        { name: 'Partnerships', path: '/partnerships' },
-        { name: 'About', path: '/about' },
-        { name: 'Contact', path: '/contact' },
-    ];
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setOpenPath(null)
+    }
 
-    return (
-        <header className={`sticky top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-md py-2' : 'bg-transparent py-4'}`}>
-            <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-                <Link to="/" className="flex items-center gap-3 group">
-                    <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-agro-green/20 group-hover:border-agro-green transition-all shadow-lg shadow-agro-green/10">
-                        <img
-                            src="/logo_emblem.png"
-                            alt="SA AGRO Logo"
-                            className="w-full h-full object-cover"
-                        />
-                    </div>
-                    <span className="font-display font-black text-2xl tracking-tighter text-agro-forest group-hover:text-agro-green transition-colors">
-                        SA <span className="text-agro-green">AGRO</span>
-                    </span>
-                </Link>
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen])
 
-                {/* Desktop Nav */}
-                <nav className="hidden md:flex items-center gap-8">
-                    {navLinks.map((link) => (
-                        <Link
-                            key={link.name}
-                            to={link.path}
-                            className={`font-medium transition-colors hover:text-agro-green ${location.pathname === link.path ? 'text-agro-green' : 'text-agro-forest'
-                                }`}
-                        >
-                            {link.name}
-                        </Link>
-                    ))}
-                    <div className="flex items-center gap-3 border-l pl-8 border-gray-100">
-                        <a href="https://facebook.com/SuleimanBashiru" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-agro-green transition-colors"><Facebook size={18} /></a>
-                        <a href="https://twitter.com/saagronigltd" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-agro-green transition-colors"><Twitter size={18} /></a>
-                        <a href="https://wa.me/2347064706084" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-agro-green transition-colors"><MessageCircle size={18} /></a>
-                        <a href="https://instagram.com/suleimanbashiru9" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-agro-green transition-colors"><Instagram size={18} /></a>
-                        <a href="https://linkedin.com/in/SuleimanBashiru" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-agro-green transition-colors"><Linkedin size={18} /></a>
-                        <a href="https://tiktok.com/@saagronigltd" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-agro-green transition-colors"><Music size={18} /></a>
-                        <a href="https://t.me/saagronigltd" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-agro-green transition-colors"><Send size={18} /></a>
-                    </div>
-                    <Link
-                        to="/catalog"
-                        className="bg-agro-green text-white px-6 py-2 rounded-full font-bold hover:bg-agro-forest transition-all shadow-lg hover:shadow-agro-green/20 text-center"
-                    >
-                        Order Bulk
-                    </Link>
-                </nav>
+  const renderNavLinks = (mobile = false) => navLinks.map((link) => (
+    <NavLink
+      key={link.path}
+      to={link.path}
+      end={link.path === '/'}
+      onClick={mobile ? () => setOpenPath(null) : undefined}
+      className={({ isActive }) => [
+        'site-nav-link',
+        mobile ? 'site-nav-link-mobile' : '',
+        isActive ? 'site-nav-link-active' : '',
+      ].filter(Boolean).join(' ')}
+      aria-current={location.pathname === link.path ? 'page' : undefined}
+    >
+      {link.name}
+    </NavLink>
+  ))
 
-                {/* Mobile Toggle */}
-                <button className="md:hidden text-agro-forest" onClick={() => setIsOpen(!isOpen)}>
-                    {isOpen ? <X size={28} /> : <Menu size={28} />}
-                </button>
-            </div>
+  return (
+    <header className="site-header">
+      <div className="site-header-inner">
+        <Link to="/" className="brand-lockup" aria-label="SA AGRO NIG LTD home">
+          <img className="brand-logo" src="/logo_emblem.png" alt="SA AGRO NIG LTD" />
+        </Link>
 
-            {/* Mobile Nav */}
-            {isOpen && (
-                <div className="md:hidden absolute top-full left-0 w-full bg-white border-t py-4 px-4 shadow-xl">
-                    <nav className="flex flex-col gap-4">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.name}
-                                to={link.path}
-                                className={`text-lg font-medium p-2 border-b border-gray-50 ${location.pathname === link.path ? 'text-agro-green' : 'text-agro-forest'
-                                    }`}
-                                onClick={() => setIsOpen(false)}
-                            >
-                                {link.name}
-                            </Link>
-                        ))}
-                        <Link
-                            to="/catalog"
-                            className="bg-agro-green text-white py-3 rounded-xl font-bold mt-2 shadow-lg text-center"
-                            onClick={() => setIsOpen(false)}
-                        >
-                            Order Bulk
-                        </Link>
-                    </nav>
-                </div>
-            )}
-        </header>
-    );
-};
+        <nav className="desktop-navigation" aria-label="Main navigation">
+          {renderNavLinks()}
+          <NavLink to="/contact" className="button button-primary header-cta">
+            Contact / Request a Quote <ArrowUpRight size={16} aria-hidden="true" />
+          </NavLink>
+        </nav>
 
-export default Header;
+        <button
+          type="button"
+          className="mobile-menu-toggle"
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setOpenPath(isOpen ? null : location.pathname)}
+        >
+          {isOpen ? <X size={23} aria-hidden="true" /> : <Menu size={23} aria-hidden="true" />}
+        </button>
+      </div>
+
+      <div id="mobile-navigation" className={`mobile-navigation${isOpen ? ' is-open' : ''}`} hidden={!isOpen}>
+        <nav aria-label="Mobile navigation">
+          {renderNavLinks(true)}
+          <NavLink to="/contact" className="button button-primary mobile-contact-link" onClick={() => setOpenPath(null)}>
+            Contact / Request a Quote <ArrowUpRight size={16} aria-hidden="true" />
+          </NavLink>
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+export default Header

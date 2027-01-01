@@ -1,92 +1,82 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { Mail, Phone, MapPin, Facebook, Instagram, Twitter, Linkedin, Leaf, Send, Music, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react'
+import { Link } from 'react-router-dom'
 
-const Footer = () => {
-    return (
-        <footer className="bg-agro-forest text-white pt-16 pb-8">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-10 border-b border-white/10 pb-12">
-                    {/* Logo & Vision */}
-                    <div className="col-span-1 md:col-span-1">
-                        <div className="flex items-center gap-3 mb-6">
-                            <div className="w-10 h-10 rounded-lg overflow-hidden border border-white/10">
-                                <img src="/logo_emblem.png" alt="SA AGRO" className="w-full h-full object-cover" />
-                            </div>
-                            <span className="font-display font-bold text-2xl tracking-tighter">SA <span className="text-agro-grain">AGRO</span></span>
-                        </div>
-                        <p className="text-gray-300 leading-relaxed mb-6">
-                            Powering Nigeria's agricultural future from Kaiama. Premium grains, sustainable farming, and community impact.
-                        </p>
-                        <div className="flex gap-4">
-                            <a href="https://facebook.com/SuleimanBashiru" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-agro-green transition-all hover:-translate-y-1"><Facebook size={20} /></a>
-                            <a href="https://twitter.com/saagronigltd" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-agro-green transition-all hover:-translate-y-1"><Twitter size={20} /></a>
-                            <a href="https://wa.me/2347064706084" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-agro-green transition-all hover:-translate-y-1"><MessageCircle size={20} /></a>
-                            <a href="https://instagram.com/suleimanbashiru9" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-agro-green transition-all hover:-translate-y-1"><Instagram size={20} /></a>
-                            <a href="https://linkedin.com/in/SuleimanBashiru" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-agro-green transition-all hover:-translate-y-1"><Linkedin size={20} /></a>
-                            <a href="https://tiktok.com/@saagronigltd" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-agro-green transition-all hover:-translate-y-1"><Music size={20} /></a>
-                            <a href="https://t.me/saagronigltd" target="_blank" rel="noopener noreferrer" className="p-2 bg-white/5 rounded-full hover:bg-agro-green transition-all hover:-translate-y-1"><Send size={20} /></a>
-                        </div>
-                    </div>
+const Footer = () => (
+  <footer className="site-footer">
+    <div className="site-container">
+      <div className="footer-main">
+        <section className="footer-brand" aria-labelledby="footer-brand-heading">
+          <Link to="/" className="brand-lockup footer-brand-lockup" aria-label="SA AGRO NIG LTD home">
+            <img className="brand-logo" src="/logo_emblem.png" alt="SA AGRO NIG LTD" />
+          </Link>
+          <h2 id="footer-brand-heading" className="footer-heading">Agricultural sourcing, trading &amp; supply.</h2>
+          <p className="footer-copy">Connecting agricultural producers and commodity suppliers with commercial buyers.</p>
+        </section>
 
-                    {/* Quick Links */}
-                    <div>
-                        <div>
-                            <h4 className="font-display font-bold text-lg mb-6">Explore</h4>
-                            <ul className="space-y-4">
-                                <li><Link to="/" className="text-gray-400 hover:text-agro-grain transition-colors">Home</Link></li>
-                                <li><Link to="/catalog" className="text-gray-400 hover:text-agro-grain transition-colors">Bulk Catalog</Link></li>
-                                <li><Link to="/consulting" className="text-gray-400 hover:text-agro-grain transition-colors">Consulting</Link></li>
-                                <li><Link to="/partnerships" className="text-gray-400 hover:text-agro-grain transition-colors">Partnerships</Link></li>
-                            </ul>
-                        </div>
-                    </div>
+        <nav className="footer-column" aria-label="Explore the website">
+          <h2 className="footer-heading">Explore</h2>
+          <ul>
+            <li><Link to="/products">Products</Link></li>
+            <li><Link to="/sourcing-quality">Sourcing &amp; Quality</Link></li>
+            <li><Link to="/supply-logistics">Supply &amp; Logistics</Link></li>
+            <li><Link to="/about">About Us</Link></li>
+            <li><Link to="/contact">Contact / Request a Quote</Link></li>
+          </ul>
+        </nav>
 
-                    {/* Products */}
-                    <div>
-                        <h4 className="font-display font-bold text-lg mb-6">Top Grains</h4>
-                        <ul className="space-y-4">
-                            <li><Link to="/catalog" className="text-gray-400 hover:text-agro-grain transition-colors">Yellow Maize</Link></li>
-                            <li><Link to="/catalog" className="text-gray-400 hover:text-agro-grain transition-colors">Soya Beans</Link></li>
-                            <li><Link to="/catalog" className="text-gray-400 hover:text-agro-grain transition-colors">Sorghum (Dawa)</Link></li>
-                            <li><Link to="/catalog" className="text-gray-400 hover:text-agro-grain transition-colors">B2B Bulk Orders</Link></li>
-                        </ul>
-                    </div>
+        <nav className="footer-column" aria-label="Policies">
+          <h2 className="footer-heading">Information</h2>
+          <ul>
+            <li><Link to="/privacy">Privacy policy</Link></li>
+            <li><Link to="/terms">Terms of service</Link></li>
+          </ul>
+        </nav>
 
-                    {/* Contact */}
-                    <div>
-                        <h4 className="font-display font-bold text-lg mb-6">Get in Touch</h4>
-                        <ul className="space-y-4">
-                            <li className="flex items-start gap-3">
-                                <MapPin className="text-agro-grain shrink-0" size={20} />
-                                <span className="text-gray-400">26, Gabassawa St, Kaiama, Kwara (242101)</span>
-                            </li>
-                            <li className="flex items-center gap-3">
-                                <Phone className="text-agro-grain shrink-0" size={20} />
-                                <span className="text-gray-400">+234 706 470 6084</span>
-                            </li>
-                            <li className="flex items-center gap-3">
-                                <Mail className="text-agro-grain shrink-0" size={20} />
-                                <span className="text-gray-400">info@saagro.com.ng</span>
-                            </li>
-                            <li className="flex items-center gap-3">
-                                <Mail className="text-agro-grain shrink-0" size={20} />
-                                <span className="text-gray-400">admin@saagro.com.ng</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+        <section className="footer-column footer-contact" aria-labelledby="footer-contact-heading">
+          <h2 id="footer-contact-heading" className="footer-heading">Get in touch</h2>
+          <address>
+            <span className="footer-address-external">
+              <MapPin size={17} aria-hidden="true" />
+              <span>Kwara State, Nigeria</span>
+            </span>
+            <a href="tel:+2347064706084">
+              <Phone size={17} aria-hidden="true" />
+              <span>+234 706 470 6084</span>
+            </a>
+            <a href="tel:+2347068533807">
+              <Phone size={17} aria-hidden="true" />
+              <span>+234 706 853 3807</span>
+            </a>
+            <a href="https://wa.me/2347064706084" target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={17} aria-hidden="true" />
+              <span>WhatsApp: 0706 470 6084</span>
+            </a>
+            <a href="https://wa.me/2347068533807" target="_blank" rel="noopener noreferrer">
+              <MessageCircle size={17} aria-hidden="true" />
+              <span>WhatsApp: 0706 853 3807</span>
+            </a>
+            <a href="mailto:info@saagro.com.ng?cc=admin%40saagro.com.ng">
+              <Mail size={17} aria-hidden="true" />
+              <span>info@saagro.com.ng</span>
+            </a>
+            <a href="mailto:sales@saagro.com.ng?cc=admin%40saagro.com.ng">
+              <Mail size={17} aria-hidden="true" />
+              <span>sales@saagro.com.ng</span>
+            </a>
+            <a href="mailto:admin@saagro.com.ng">
+              <Mail size={17} aria-hidden="true" />
+              <span>admin@saagro.com.ng</span>
+            </a>
+          </address>
+        </section>
+      </div>
 
-                <div className="mt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-500">
-                    <p>© 2026 SA AGRO NIG LTD. All rights reserved.</p>
-                    <div className="flex gap-6">
-                        <Link to="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
-                        <Link to="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
-                    </div>
-                </div>
-            </div>
-        </footer>
-    );
-};
+      <div className="footer-bottom">
+        <p>© {new Date().getFullYear()} SA AGRO NIG LTD. All rights reserved.</p>
+        <a href="#top">Back to top <ArrowUpRight size={14} aria-hidden="true" /></a>
+      </div>
+    </div>
+  </footer>
+)
 
-export default Footer;
+export default Footer
