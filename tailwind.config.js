@@ -9,16 +9,16 @@ export default {
             colors: {
                 agro: {
                     green: "#2D5A27",
-                    forest: "#1B3C18",
+                    forest: "#193B2C",
                     earth: "#4A3728",
                     grain: "#E6B325",
-                    sand: "#94A3B8", // Subtle gray for accents
-                    cream: "#FEFCE8", // Light background
+                    sand: "#E4E9E2",
+                    cream: "#FEFCE8",
                 }
             },
             fontFamily: {
-                primary: ['Inter', 'sans-serif'],
-                display: ['Outfit', 'sans-serif'],
+                primary: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
+                display: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'sans-serif'],
             }
         },
     },
